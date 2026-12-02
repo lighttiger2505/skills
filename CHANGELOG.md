@@ -2,4 +2,5 @@
 
 ## 0.1.0
 
-- Initial repository structure with `grill-me` skill.
+- Initial repository structure.
+- Import `grill-me`, `grilling`, `handoff`, `grill-with-docs` from mattpocock/skills.
