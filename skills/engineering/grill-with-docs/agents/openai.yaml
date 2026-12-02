@@ -1,5 +1,0 @@
-interface:
-  display_name: "Grill with Docs"
-  short_description: "設計を問い詰めてドキュメントも書く"
-policy:
-  allow_implicit_invocation: false
