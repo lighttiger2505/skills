@@ -45,6 +45,7 @@ scripts/          maintenance scripts
 | `grilling` | productivity | 計画を徹底的に問い詰めるインタビュー(1問ずつ選択式) |
 | `grill-me` | productivity | `grilling` を呼び出すエントリポイント |
 | `handoff` | productivity | 会話をハンドオフ文書に圧縮する |
+| `debrief` | productivity | セッションの内容をハンドオフ文書 / Design Doc / ドメインモデルのいずれかにまとめ、sbx のモードに応じてホストへ渡す |
 | `domain-modeling` | engineering | ドメインモデル(用語集・ADR)を構築して磨き上げる |
 | `grill-with-docs` | engineering | `grilling` + `domain-modeling` |
 
