@@ -1,0 +1,11 @@
+{
+  "name": "lighttiger-skills",
+  "owner": { "name": "lighttiger2505" },
+  "plugins": [
+    {
+      "name": "lighttiger-skills",
+      "source": "./",
+      "description": "lighttiger2505's personal Claude Code skills"
+    }
+  ]
+}

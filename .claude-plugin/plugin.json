@@ -1,0 +1,9 @@
+{
+  "name": "lighttiger-skills",
+  "description": "lighttiger2505's personal Claude Code skills",
+  "version": "0.1.0",
+  "author": { "name": "lighttiger2505" },
+  "repository": "https://github.com/lighttiger2505/skills",
+  "license": "MIT",
+  "skills": ["./skills/engineering", "./skills/productivity"]
+}
