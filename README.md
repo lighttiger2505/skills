@@ -28,7 +28,7 @@ docs/             design notes
 scripts/          maintenance scripts
 ```
 
-Each skill lives at `skills/<category>/<skill-name>/SKILL.md`.
+各スキルは `skills/<category>/<skill-name>/SKILL.md` に置く。
 
 ## Adding a skill
 
@@ -40,12 +40,13 @@ Each skill lives at `skills/<category>/<skill-name>/SKILL.md`.
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| `grilling` | productivity | Relentless interview to stress-test a plan, in rounds of questions |
-| `grill-me` | productivity | User-invoked entry point for `grilling` |
-| `handoff` | productivity | Compact the conversation into a handoff document |
-| `grill-with-docs` | engineering | `grilling` + `domain-modeling` (not yet imported) |
+| `grilling` | productivity | 計画を徹底的に問い詰めるインタビュー(ラウンド形式) |
+| `grill-me` | productivity | `grilling` を呼び出すエントリポイント |
+| `handoff` | productivity | 会話をハンドオフ文書に圧縮する |
+| `domain-modeling` | engineering | ドメインモデル(用語集・ADR)を構築して磨き上げる |
+| `grill-with-docs` | engineering | `grilling` + `domain-modeling` |
 
 ## Credits
 
-`grill-me`, `grilling`, `handoff` and `grill-with-docs` are imported from
-[mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
+`grill-me`, `grilling`, `handoff`, `domain-modeling` and `grill-with-docs` are imported from
+[mattpocock/skills](https://github.com/mattpocock/skills) (MIT) and translated into Japanese.

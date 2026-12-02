@@ -1,16 +1,16 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
-argument-hint: "What will the next session be used for?"
+description: 現在の会話を、別のエージェントが引き継げるハンドオフ文書に圧縮する。
+argument-hint: "次のセッションは何に使いますか?"
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+新しいエージェントが作業を続けられるように、現在の会話を要約したハンドオフ文書を書く。保存先はユーザーの OS の一時ディレクトリ(`$TMPDIR`、なければ `/tmp`。Windows では `%TEMP%`)とし、現在のワークスペースには保存しない。
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+文書には「推奨スキル」セクションを設け、次のエージェントが Skill ツールで呼び出すべきスキルを挙げる。
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+他の成果物(仕様書、計画、ADR、issue、コミット、diff)にすでに記録されている内容は重複させない。パスや URL で参照すること。
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+API キー、パスワード、個人を特定できる情報などの機密情報は伏せる。
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+ユーザーが引数を渡した場合は、次のセッションの焦点の説明として扱い、文書をそれに合わせて調整する。

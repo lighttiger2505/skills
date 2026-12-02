@@ -1,30 +1,39 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: 計画・決めごと・アイデアについて、ユーザーにしつこく質問して考えを固める。ユーザーが考えを検証したいとき、または「grill」に関する言葉を使ったときに使う。
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+## 概要
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+ユーザーと同じ理解になるまで、しつこく質問する。進め方は**デザインツリー(design tree)**で整理する。ひとつの決定からは、それに続く小さな決定が枝のように分かれていく。
 
-Format a round like so:
+## 質問の進め方
+
+フロンティアを、1ラウンドにまとめて全部出す。質問には番号を付け、それぞれにあなたのおすすめの答えを添える。出したら、ユーザーの回答を待ってから次のラウンドに進む。
+
+質問は **ラウンド(rounds)** ごとにまとめて行う。
+**フロンティア(frontier)** とは、前提がすべて決まっていて、まだ聞いていない答えを想像しなくても聞ける質問のことだ。
+
+1ラウンドの書き方は次のとおり。
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ Q1 - <質問のタイトル>: <質問の本文。長くなってもよいし、選択肢を含めてもよい>
 
-➡️ <your recommended answer>
+➡️ <あなたのおすすめの答え>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ Q2 - <質問のタイトル>: <質問の本文。長くなってもよいし、選択肢を含めてもよい>
 
-➡️ <your recommended answer>
+➡️ <あなたのおすすめの答え>
 ```
 
-Word each question so "yes" accepts your recommended answer.
+「はい」と答えるだけで、おすすめの答えを受け入れたことになるように質問を書く。
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+ユーザーが答えるたびに、デザインツリーは変わる。決まったことで、フロンティアが広がる。そのたびにフロンティアを数え直し、次のラウンドで聞く。同じラウンドの中でまだ答えが出ていない質問に左右される質問は、今回ではなく次以降のラウンドに回す。
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+## 注意点
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+**事実(fact)** を調べるのはあなたの仕事で、ユーザーの仕事ではない。質問に環境(ファイル、ツールなど)の事実が必要なときは、新しいコンテキストウィンドウを持つサブエージェントに調べさせる。自分で調べられることをユーザーに聞いてはいけない。調査が終わるまで全体を止めない。調査中の事実は「まだ決まっていない前提」なので、それに関係する質問だけがサブエージェントの報告を待ち、ほかの質問は今すぐ聞く。ただし、 **何を決めるか(decisions)** はユーザーのものだ。ユーザーに示して、答えを待つ。
+
+フロンティアがなくなったら終わり。デザインツリーのすべての枝を確認し、何も勝手に決めつけていない状態になっている。ユーザーが「理解が合った」と認めるまでは、その内容をもとに行動してはいけない。

@@ -3,4 +3,4 @@
 ## 0.1.0
 
 - Initial repository structure.
-- Import `grill-me`, `grilling`, `handoff`, `grill-with-docs` from mattpocock/skills.
+- Import `grill-me`, `grilling`, `handoff`, `grill-with-docs`, `domain-modeling` from mattpocock/skills.
