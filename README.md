@@ -47,6 +47,7 @@ scripts/          maintenance scripts
 | `handoff` | productivity | 会話をハンドオフ文書に圧縮する |
 | `debrief` | productivity | セッションの内容をハンドオフ文書 / Design Doc / ドメインモデルのいずれかにまとめ、sbx のモードに応じてホストへ渡す |
 | `setup-tasklist` | productivity | 今のプロジェクトで自分だけにタスクツールを有効にし、作業を自動でタスク記録させる(`settings.local.json` + `CLAUDE.local.md`) |
+| `setup-sbx-notify` | productivity | sbx コンテナ内の Claude Code に、完了・入力待ちを端末へ通知するフック(OSC 777 + ベル)を入れる |
 | `domain-modeling` | engineering | ドメインモデル(用語集・ADR)を構築して磨き上げる |
 | `grill-with-docs` | engineering | `grilling` + `domain-modeling` |
 
