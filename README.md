@@ -46,6 +46,7 @@ scripts/          maintenance scripts
 | `grill-me` | productivity | `grilling` を呼び出すエントリポイント |
 | `handoff` | productivity | 会話をハンドオフ文書に圧縮する |
 | `debrief` | productivity | セッションの内容をハンドオフ文書 / Design Doc / ドメインモデルのいずれかにまとめ、sbx のモードに応じてホストへ渡す |
+| `setup-tasklist` | productivity | 今のプロジェクトで自分だけにタスクツールを有効にし、作業を自動でタスク記録させる(`settings.local.json` + `CLAUDE.local.md`) |
 | `domain-modeling` | engineering | ドメインモデル(用語集・ADR)を構築して磨き上げる |
 | `grill-with-docs` | engineering | `grilling` + `domain-modeling` |
 
