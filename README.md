@@ -42,7 +42,7 @@ scripts/          maintenance scripts
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| `grilling` | productivity | 計画を徹底的に問い詰めるインタビュー(1問ずつ選択式) |
+| `grilling` | productivity | 計画を徹底的に問い詰めるインタビュー |
 | `handoff` | productivity | 会話をハンドオフ文書に圧縮する |
 | `debrief` | productivity | セッションの内容をハンドオフ文書 / Design Doc / ドメインモデルのいずれかにまとめ、sbx のモードに応じてホストへ渡す |
 | `setup-tasklist` | productivity | 今のプロジェクトで自分だけにタスクツールを有効にし、作業を自動でタスク記録させる(`settings.local.json` + `CLAUDE.local.md`) |
