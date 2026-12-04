@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `grill-me`: Remove the skill; invoke `grilling` directly.
 - `setup-sbx-notify`: Add a skill that installs a notify hook into the Claude Code inside an sbx container. It emits OSC 777 (wrapped in tmux passthrough) plus a bell to the `claude` pts on `Stop` and `Notification`, and appends the hooks to `~/.claude/settings.json` with `jq` without removing `sbx-claude-hook`.
 - `setup-tasklist`: Add a skill that enables Claude Code task tools for the current user in the current project only, by setting `CLAUDE_CODE_ENABLE_TODO_TOOLS` in `.claude/settings.local.json` and adding task-tracking instructions to `CLAUDE.local.md` (both excluded via `.git/info/exclude`).
 - `debrief`: Add a skill that writes the current session up as a handoff doc, design doc, or domain model in `.scratch/`, and hands it to the host via `sbx cp` when running in sbx clone mode.
