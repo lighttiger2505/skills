@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `setup-sbx-notify`: Notify on `Stop` only when the work is really done. Skip when `stop_hook_active` is true or when the Stop input lists in-flight `background_tasks` or scheduled `session_crons` (background agents, `/loop`, `ScheduleWakeup`), so mid-work turn ends no longer notify.
+
 - `setup-tasklist`, `setup-sbx-notify`: Move from `productivity` to a new `setup` category.
 - `grilling`: After the user confirms the closing summary, proceed to the requested work in the same turn instead of stopping.
 - `grilling`: Allow up to 3 independent questions per AskUserQuestion call instead of strictly one at a time; dependent questions still wait for the earlier answer.

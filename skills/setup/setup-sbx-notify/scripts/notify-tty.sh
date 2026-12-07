@@ -23,6 +23,20 @@ json_field() {
   printf '%s' "$input" | jq -r "$1 // empty" 2>/dev/null || true
 }
 
+# Stop は「作業が本当に終わったとき」だけ通知する。次の場合は途中の一時停止なので黙る:
+#   - stop_hook_active が true(別の Stop フックが止めて、Claude が作業を続ける)
+#   - background_tasks が空でない(バックグラウンドの作業が終わると Claude がまた動き出す)
+#   - session_crons が空でない(/loop や ScheduleWakeup で Claude がまた動き出す)
+# 古い Claude Code にはこれらのフィールドがない。ないときは通知する。
+if [ "$event" = "stop" ]; then
+  pending="$(json_field '
+    if .stop_hook_active == true then "stop_hook_active"
+    elif ((.background_tasks // []) | length) > 0 then "background_tasks"
+    elif ((.session_crons // []) | length) > 0 then "session_crons"
+    else null end')"
+  [ -n "$pending" ] && exit 0
+fi
+
 case "$event" in
   stop) body="完了: ${project}" ;;
   notification)

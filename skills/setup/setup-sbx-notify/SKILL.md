@@ -24,6 +24,8 @@ bash <このスキルのディレクトリ>/scripts/setup.sh
 | `~/.claude/sbx-notify/notify-tty.sh` | 同梱の [scripts/notify-tty.sh](scripts/notify-tty.sh) をコピーする。スキルのパスはプラグインのバージョンで変わるので、参照せずにコピーする |
 | `~/.claude/settings.json` | `hooks.Stop` と `hooks.Notification` に `notify-tty.sh` を呼ぶエントリを足す。`notify-tty.sh` を含むフックがすでにあれば足さない。既存のエントリ(`sbx-claude-hook` など)はそのまま残す |
 
+通知するのは「作業が本当に終わったとき」と「ユーザーの操作が要るとき」だけ。`Stop` は、フック入力の `background_tasks`(実行中のバックグラウンド作業)か `session_crons`(`/loop` や `ScheduleWakeup` の予約)が空でないとき、または `stop_hook_active` が true のときは通知しない。どれも、あとで Claude がまた動き出す途中の一時停止だから。これらのフィールドがない古い Claude Code では、毎回通知する。
+
 `Notification` の matcher は `permission_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input`。`idle_prompt` は外してある。`Stop` の直後に同じ待ち状態をもう一度知らせるだけになるため。
 
 `settings.json` が JSON として壊れている場合、スクリプトは何も書かずにエラーで止まる。その場合は勝手に直さず、内容をユーザーに見せてどう直すか確認する。
