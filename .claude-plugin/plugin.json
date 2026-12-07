@@ -5,5 +5,5 @@
   "author": { "name": "lighttiger2505" },
   "repository": "https://github.com/lighttiger2505/skills",
   "license": "MIT",
-  "skills": ["./skills/engineering", "./skills/productivity"]
+  "skills": ["./skills/engineering", "./skills/productivity", "./skills/setup"]
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `setup-tasklist`, `setup-sbx-notify`: Move from `productivity` to a new `setup` category.
 - `grilling`: After the user confirms the closing summary, proceed to the requested work in the same turn instead of stopping.
 - `grilling`: Allow up to 3 independent questions per AskUserQuestion call instead of strictly one at a time; dependent questions still wait for the earlier answer.
 - `grill-me`: Remove the skill; invoke `grilling` directly.
