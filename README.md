@@ -50,8 +50,11 @@ scripts/          maintenance scripts
 | `setup-sbx-notify` | setup | sbx コンテナ内の Claude Code に、完了・入力待ちを端末へ通知するフック(OSC 777 + ベル)を入れる |
 | `domain-modeling` | engineering | ドメインモデル(用語集・ADR)を構築して磨き上げる |
 | `grill-with-docs` | engineering | `grilling` + `domain-modeling` |
+| `ponytail` | engineering | 怠け者のシニア開発者モード。タスクを解決する最小の変更と簡潔な返答を出す(lite / full / ultra) |
 
 ## Credits
 
 `grill-me`, `grilling`, `handoff`, `domain-modeling` and `grill-with-docs` are imported from
 [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) and translated into Japanese.
+
+`ponytail` is imported from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT) and translated into Japanese.

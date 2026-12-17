@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ponytail`: Import from DietrichGebert/ponytail (MIT) and translate into Japanese. Add Japanese trigger phrases to the description.
 - `setup-sbx-notify`: Notify on `Stop` only when the work is really done. Skip when `stop_hook_active` is true or when the Stop input lists in-flight `background_tasks` or scheduled `session_crons` (background agents, `/loop`, `ScheduleWakeup`), so mid-work turn ends no longer notify.
 
 - `setup-tasklist`, `setup-sbx-notify`: Move from `productivity` to a new `setup` category.
