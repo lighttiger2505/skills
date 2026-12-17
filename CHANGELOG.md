@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lazy-plan`: After implementation, create a PR and review it. Prefer the project's existing PR-creation / review skills; fall back to `gh pr create` and `code-review`. PR creation is listed in the plan so plan approval covers the push.
 - `lazy-plan`: Add a skill that combines `grilling` and `ponytail` (ultra) for planning: question the request, recommend the smallest complete option, and summarize the plan as do / don't / provisional / risks.
 - `ponytail`: Import from DietrichGebert/ponytail (MIT) and translate into Japanese. Add Japanese trigger phrases to the description.
 - `setup-sbx-notify`: Notify on `Stop` only when the work is really done. Skip when `stop_hook_active` is true or when the Stop input lists in-flight `background_tasks` or scheduled `session_crons` (background agents, `/loop`, `ScheduleWakeup`), so mid-work turn ends no longer notify.
