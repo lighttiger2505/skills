@@ -50,7 +50,7 @@ scripts/          maintenance scripts
 | `setup-sbx-notify` | setup | sbx コンテナ内の Claude Code に、完了・入力待ちを端末へ通知するフック(OSC 777 + ベル)を入れる |
 | `domain-modeling` | engineering | ドメインモデル(用語集・ADR)を構築して磨き上げる |
 | `grill-with-docs` | engineering | `grilling` + `domain-modeling` |
-| `lazy-plan` | engineering | `grilling` + `ponytail`(ultra)。依頼を疑い、最小で完全な計画を質問で固める |
+| `lazy-plan` | engineering | `grilling` + `ponytail`(ultra)。依頼を疑い、最小で完全な計画を質問で固め、実装後は PR 作成・レビュー・レビュー対応まで行う |
 | `ponytail` | engineering | 怠け者のシニア開発者モード。タスクを解決する最小の変更と簡潔な返答を出す(lite / full / ultra) |
 
 ## Credits
