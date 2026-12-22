@@ -30,7 +30,7 @@ if [ ! -e "$settings" ]; then
   echo '{}' >"$settings"
 fi
 if ! jq empty "$settings" 2>/dev/null; then
-  echo "ERROR: $settings が JSON として壊れている。何も書かずに終了する" >&2
+  echo "ERROR: $settings が JSON として壊れている。settings.json は変更せずに終了する" >&2
   exit 1
 fi
 

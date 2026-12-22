@@ -1,6 +1,6 @@
 ---
 name: setup-sbx-notify
-description: sbx(Docker Sandboxes)のコンテナ内で動く Claude Code に、完了時と入力待ち(権限確認など)のときに端末へ通知を出すフックを入れる。OSC 777 を tmux passthrough で包んで出し(ghostty が macOS 通知を出す)、続けてベルを鳴らす(tmux のペイン色が変わる)。`~/.claude/settings.json` に `jq` でフックを追記し、sbx 標準の `sbx-claude-hook` は残す。「sbx で通知が来ない」「サンドボックスの Claude が終わったら知らせて」「入力待ちを通知して」「コンテナで通知を設定して」「新しいサンドボックスに通知を入れて」などと頼まれたとき、またサンドボックスを作り直したあとに使う。
+description: sbx(Docker Sandboxes)のコンテナ内で動く Claude Code に、完了時と入力待ち(権限確認など)のときに端末へ通知を出すフックを入れる。コンテナの Claude から通知が来ない、通知を設定したいと頼まれたとき、またサンドボックスを作り直したあとに使う。
 ---
 
 # setup-sbx-notify
@@ -28,7 +28,7 @@ bash <このスキルのディレクトリ>/scripts/setup.sh
 
 `Notification` の matcher は `permission_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input`。`idle_prompt` は外してある。`Stop` の直後に同じ待ち状態をもう一度知らせるだけになるため。
 
-`settings.json` が JSON として壊れている場合、スクリプトは何も書かずにエラーで止まる。その場合は勝手に直さず、内容をユーザーに見せてどう直すか確認する。
+`settings.json` が JSON として壊れている場合、スクリプトは `settings.json` を変更せずにエラーで止まる(`notify-tty.sh` のコピーは先に済んでいる)。その場合は勝手に直さず、内容をユーザーに見せてどう直すか確認する。
 
 ### 2. 端末に届くか確かめる
 
@@ -46,7 +46,7 @@ echo '{}' | ~/.claude/sbx-notify/notify-tty.sh test
 
 ## 通知が来ないとき
 
-- ペイン色は変わるが macOS 通知が出ない → まず、macOS の「システム設定 → 通知 → Ghostty」で通知が許可されているか確かめてもらう(実際にオフになっていたことがある)。切り分けには、ホストの tmux の外で `sleep 5; printf '\e]777;notify;Test;Hello\a'` を実行し、ほかのアプリに切り替えて待ってもらう。これで出るなら、ホストの tmux で `allow-passthrough` が `on` になっているかを確かめる。
+- ペイン色は変わるが macOS 通知が出ない → まず、macOS の「システム設定 → 通知 → Ghostty」で通知が許可されているか確かめてもらう。切り分けには、ホストの tmux の外で `sleep 5; printf '\e]777;notify;Test;Hello\a'` を実行し、ほかのアプリに切り替えて待ってもらう。これで出るなら、ホストの tmux で `allow-passthrough` が `on` になっているかを確かめる。
 - tmux を使っていない → `settings.json` のフックのコマンドの前に `SBX_NOTIFY_PASSTHROUGH=0` を付ける(passthrough で包まずに出す)。
 - 何も起きない → `SBX_NOTIFY_TTY=/dev/stdout` を付けて手動で実行し、出力されるバイト列を `od -c` で確認する。
 

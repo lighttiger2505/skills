@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `grilling`, `lazy-plan`: Look up facts directly; delegate to subagents only for broad, independent investigations.
+- `ponytail`: Define `/ponytail off`, which the argument hint already advertised.
+- `ponytail`, `lazy-plan`: Remove the 1-2 line cap on reporting omissions, unverified items, and risks.
+- `setup-tasklist`: Create tasks for multi-step work instead of for anything needing 3 or more tool calls. Re-run the setup script to update projects already set up.
+- `setup-sbx-notify`: Correct the broken-JSON behavior in the docs and error message (`settings.json` is left unchanged, but `notify-tty.sh` is already copied), and drop a past-incident note.
+- `debrief`, `setup-sbx-notify`, `setup-tasklist`: Shorten the descriptions to categories of intent instead of lists of example phrases.
 - `lazy-plan`: Prefer a review-and-fix loop skill (e.g. `/review-fix-loop`) when available, using it in place of the separate review and review-response steps.
 - `lazy-plan`: After implementation, create a PR, review it, and address the review findings (fix, test, push to the same PR; explain findings left unfixed). Prefer the project's existing PR-creation / review skills; fall back to `gh pr create` and `code-review`. PR creation is listed in the plan so plan approval covers the push.
 - `lazy-plan`: Add a skill that combines `grilling` and `ponytail` (ultra) for planning: question the request, recommend the smallest complete option, and summarize the plan as do / don't / provisional / risks.
