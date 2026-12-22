@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lazy-plan`: Prefer a review-and-fix loop skill (e.g. `/review-fix-loop`) when available, using it in place of the separate review and review-response steps.
 - `lazy-plan`: After implementation, create a PR, review it, and address the review findings (fix, test, push to the same PR; explain findings left unfixed). Prefer the project's existing PR-creation / review skills; fall back to `gh pr create` and `code-review`. PR creation is listed in the plan so plan approval covers the push.
 - `lazy-plan`: Add a skill that combines `grilling` and `ponytail` (ultra) for planning: question the request, recommend the smallest complete option, and summarize the plan as do / don't / provisional / risks.
 - `ponytail`: Import from DietrichGebert/ponytail (MIT) and translate into Japanese. Add Japanese trigger phrases to the description.
