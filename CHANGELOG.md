@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lazy-plan`: Always confirm the plan with AskUserQuestion (ExitPlanMode in plan mode) in the same turn, including after free-text replies and plan revisions, instead of asking in prose and ending the turn.
 - `grilling`, `lazy-plan`: Look up facts directly; delegate to subagents only for broad, independent investigations.
 - `ponytail`: Define `/ponytail off`, which the argument hint already advertised.
 - `ponytail`, `lazy-plan`: Remove the 1-2 line cap on reporting omissions, unverified items, and risks.
