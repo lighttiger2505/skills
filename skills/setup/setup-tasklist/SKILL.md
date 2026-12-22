@@ -1,6 +1,6 @@
 ---
 name: setup-tasklist
-description: 今いるプロジェクトだけで、自分だけに Claude Code のタスクツール(TaskCreate / TaskUpdate)を有効にし、作業を自動でタスクとして記録させる。`.claude/settings.local.json` に `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` を入れ、`CLAUDE.local.md` にタスク自動記録の指示を書き込む。どちらもコミットされない個人用ファイルなので、チームやほかのプロジェクトには影響しない。「TODO ツールを有効にして」「タスクツールを使えるようにして」「サイドバーで進捗を見たい」「sbx でタスクリストが出ない」「タスクを自動で記録させたい」などと頼まれたときに使う。
+description: 今いるプロジェクトだけで、自分だけに Claude Code のタスクツール(TaskCreate / TaskUpdate)を有効にし、作業を自動でタスクとして記録させる。タスクツール(TODO ツール)やサイドバーの進捗表示を使いたい、タスクリストが出ないと頼まれたときに使う。
 ---
 
 # setup-tasklist
